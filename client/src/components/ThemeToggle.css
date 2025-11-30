@@ -1,0 +1,101 @@
+.theme-toggle {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 50px;
+}
+
+.toggle-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70px;
+  height: 36px;
+  padding: 4px 8px;
+  border-radius: 50px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.toggle-icon {
+  font-size: 16px;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  left: 4px;
+}
+
+/* Light mode - thumb on left (showing sun is active) */
+.theme-toggle.light .toggle-thumb {
+  transform: translateX(0);
+}
+
+.theme-toggle.light .sun {
+  opacity: 1;
+}
+
+.theme-toggle.light .moon {
+  opacity: 0.5;
+}
+
+/* Dark mode - thumb on right (showing moon is active) */
+.theme-toggle.dark .toggle-thumb {
+  transform: translateX(34px);
+}
+
+.theme-toggle.dark .sun {
+  opacity: 0.5;
+}
+
+.theme-toggle.dark .moon {
+  opacity: 1;
+}
+
+/* Hover effects */
+.theme-toggle:hover .toggle-track {
+  border-color: var(--color-primary);
+}
+
+.theme-toggle:hover .toggle-thumb {
+  transform: scale(1.05);
+}
+
+.theme-toggle.light:hover .toggle-thumb {
+  transform: translateX(0) scale(1.05);
+}
+
+.theme-toggle.dark:hover .toggle-thumb {
+  transform: translateX(34px) scale(1.05);
+}
+
+/* Active/pressed state */
+.theme-toggle:active .toggle-thumb {
+  width: 32px;
+}
+
+.theme-toggle.light:active .toggle-thumb {
+  transform: translateX(0);
+}
+
+.theme-toggle.dark:active .toggle-thumb {
+  transform: translateX(30px);
+}
